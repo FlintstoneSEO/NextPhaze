@@ -1,5 +1,5 @@
-body:has(.home-hero) { --display: Bar, "Arial Narrow", sans-serif; }
-.home-hero, .home-hero .home-hero-inner {min-height:clamp(570px,75svh,850px)}
+body:has(.home-hero) main { --display: Bar, "Arial Narrow", sans-serif; }
+section.home-hero, .home-hero .home-hero-inner {min-height:clamp(570px,75svh,850px)}
 .home-hero .hero-image {animation:none;object-position:50% 61%;transform-origin:65% 45%}
 .home-hero .hero-scrim {background:linear-gradient(90deg,#090b0afa,#0a0b09d6 24%,#0b0d0a98 47%,transparent 68%)}
 .home-hero .home-hero-copy h1 {font:700 clamp(65px,7.95vw,148px)/.93 var(--display);letter-spacing:-.025em;max-width:none}
@@ -37,10 +37,12 @@ body:has(.home-hero) { --display: Bar, "Arial Narrow", sans-serif; }
 #film .film:hover img {transform:scale(1.045)}
 }
 @media(max-width:850px){
-.home-hero .home-hero-inner {align-items:end;padding-block:240px 36px}
+.home-hero .home-hero-inner {align-items:end;padding-block:265px 36px}
+.home-hero .eyebrow {color:#ffe199;text-shadow:0 1px 4px #000}
+.home-hero .home-hero-copy > p:not(.eyebrow) {margin-bottom:1.35rem}
 .home-hero .home-hero-copy {width:100%}
 .home-hero .hero-image {height:66%;object-position:72% center}
-.home-hero .hero-scrim {background:linear-gradient(0deg,#0d0e0d 34%,#0d0e0ded 40%,#0d0e0d99 55%,transparent 76%)}
+.home-hero .hero-scrim {background:linear-gradient(0deg,#0d0e0d 34%,#0d0e0ded 40%,#0d0e0dc9 55%,transparent 76%)}
 .home-hero .home-hero-copy h1 {font-size:clamp(46px,14.5vw,85px);margin-bottom:16px}
 .home-hero .hero-actions {gap:10px}
 .home-hero .hero-actions .button {font-size:1rem;padding:12px}
