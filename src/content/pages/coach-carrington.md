@@ -7,7 +7,7 @@ content_blocks:
   - _type: coach_hero
     eyebrow: Coach Carrington Thompson
     title: Playing experience turned toward athlete development.
-    copy: Carrington brings a verified collegiate and professional indoor football
+    copy: Carrington brings a collegiate and professional indoor football
       background to training in Nashville.
     button_label: Book Training
     button_href: /book-training/
@@ -15,7 +15,7 @@ content_blocks:
     image_alt: Carrington Thompson smiling while seated with a young child at an indoor football venue
   - _type: career_stats
     title: Collegiate production across Northwood and Western Michigan.
-    copy: These totals combine Carrington's verified Northwood and Western Michigan
+    copy: These totals combine Carrington's Northwood and Western Michigan
       records.
     image: /images/carrington-wmu-diving-catch.webp
     image_alt: Carrington Thompson wearing number 15 dives to make a catch for Western Michigan
@@ -78,8 +78,8 @@ content_blocks:
     link_label: Read the official recap
     link_href: https://wmubroncos.com/news/2016/10/22/football-no-20-wmu-keeps-perfect-record-in-tact-fights-past-emu.aspx
   - _type: source_section
-    title: Verified source material.
-    copy: External coverage is linked without copying third-party photography.
+    title: College career and coverage
+    copy: Explore Carrington’s player biography, season statistics and game coverage.
     links:
       - label: Official WMU player biography
         href: https://wmubroncos.com/sports/football/roster/carrington-thompson/4346

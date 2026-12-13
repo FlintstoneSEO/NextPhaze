@@ -6,26 +6,26 @@ preload_image:
 content_blocks:
   - _type: booking_hero
     eyebrow: Book Training
-    title: Choose Your Training Format
-    copy: Select group or one-on-one training, then choose an available date and time to book.
+    title: Train in Nashville
+    copy: Compare sessions below. Choose your format and time in the online scheduler.
     ready_title: Online booking is available
-    ready_copy: Choose a training format below to view availability and book your session.
+    ready_copy: Check available dates and times before you confirm.
     pending_title: Online booking is temporarily unavailable
     pending_copy: Review the training options below, then contact Coach Carrington for help scheduling a session.
   - _type: booking_options
-    title: Pick the right session.
+    title: Price per session
   - _type: booking_expectations
     title: How to book your session.
     items:
       - icon: dumbbell
         title: Choose your training
-        copy: Select 1-on-1 or group training from the options above.
+        copy: Open the scheduler and select group or one-on-one training.
       - icon: calendar
         title: Select a time
-        copy: Follow the booking link to view available dates and times.
+        copy: Choose an available date and time that fits your schedule.
       - icon: check
         title: Confirm your session
         copy: Enter your details and submit the booking. You will receive a confirmation when your session is scheduled.
-    contact_prompt: Have questions before booking?
+    contact_prompt: Questions about age, location or session length?
     contact_label: Contact Coach Carrington
 ---

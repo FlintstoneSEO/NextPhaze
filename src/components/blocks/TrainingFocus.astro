@@ -1,4 +1,5 @@
 ---
+import { responsiveImage } from '@/utils/images';
 import { ArrowRight } from '@lucide/astro';
 import { site } from '@/data/site';
 const { title, copy, image, featured_title, featured_copy, featured_href, featured_image = '/images/training-acceleration.webp' } = Astro.props;
@@ -16,7 +17,7 @@ const areas = [
 ---
 <section class="content-section training-focus training-focus--interactive" aria-labelledby="focus-title" data-training-focus>
   <div class="focus-backgrounds" aria-hidden="true">
-    {areas.map((area: any, index: number) => <img class:list={['focus-background', { 'is-active': index === 0 }]} src={area.image} width="1600" height="1067" alt="" loading={index === 0 ? 'lazy' : 'lazy'} />)}
+    {areas.map((area: any, index: number) => <img class:list={['focus-background', { 'is-active': index === 0 }]} {...responsiveImage(area.image)} width="1600" height="1067" alt="" loading={index === 0 ? 'lazy' : 'lazy'} />)}
   </div>
   <div class="shell">
   <div class="section-heading"><h2 id="focus-title" data-editable="text" data-prop="title">{titleLines.map((line: string, index: number) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</h2><p data-editable="text" data-prop="copy">{copy}</p></div>

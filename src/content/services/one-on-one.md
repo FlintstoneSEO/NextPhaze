@@ -14,7 +14,7 @@ service:
   secondary_label: Explore Training
   secondary_href: /training/
   section_title: What the work can include
-  section_copy: Each session focuses on the training format and development area you select. Exact scheduling, duration, and eligibility will be confirmed through booking.
+  section_copy: Choose a time in the online scheduler. For questions about session length or age requirements, call Coach Carrington at 810-869-8554.
   topics:
     - title: Direct feedback
       copy: Work with the coach in a focused format built for detail and repetition.
@@ -23,7 +23,7 @@ service:
     - title: Intentional pace
       copy: Use the session to stay close to the mechanics and decisions being trained.
     - title: Clear next action
-      copy: Review the confirmed $60 price and continue into the online booking flow.
+      copy: Private training costs $60 per session. Check available times online.
   related_href: /training/group/
   related_label: Compare Group Training
 cta:
