@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import TrainingFilm from '@/components/TrainingFilm.astro';
 import BlockRenderer from '@/components/BlockRenderer.astro';
 const { page } = Astro.props;
 const data = page.data;
@@ -9,9 +10,10 @@ if (data._schema !== 'page_builder') throw new Error(`Expected page_builder cont
   <main>
     <div class="page-blocks" data-editable="array" data-prop="content_blocks" data-component-key="_type">
       {data.content_blocks.map((block: any) => (
-        <div class="page-block" data-editable="array-item" data-component={block._type}>
+        <><div class="page-block" data-editable="array-item" data-component={block._type}>
           <BlockRenderer {...block} />
         </div>
+        {page.id === 'index' && block._type === 'pricing_rail' && <TrainingFilm />}</>
       ))}
     </div>
   </main>

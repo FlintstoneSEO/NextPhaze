@@ -46,6 +46,7 @@ const schema = buildSeoGraph({ baseUrl, canonicalUrl: canonical ?? new URL(canon
     <meta name="twitter:image" content={socialImage} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/images/nextphaze-logo.png" />
+    {Astro.url.pathname === '/' && <link rel="stylesheet" href="/design-assets/fonts.css" />}
     <title>{title}</title>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>

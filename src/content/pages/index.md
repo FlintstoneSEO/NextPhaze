@@ -3,14 +3,14 @@ _schema: page_builder
 title: Athletic Training in Nashville, TN | NextPhaze
 description: Train for speed, agility, football skills and athletic development
   with NextPhaze in Nashville. Group training is $30 and 1-on-1 training is $60.
-preload_image: /images/carrington-action-hero.webp
+preload_image: /images/training-acceleration.webp
 content_blocks:
   - _type: home_hero
     eyebrow: Nashville Athletic Training
-    title: Athletic Training Built for Your Next Phase
+    title: Built for Your Next Phase
     copy: Build speed, agility, football skill, and disciplined movement with
       focused coaching in Nashville.
-    image: /images/carrington-action-hero.webp
+    image: /images/training-acceleration.webp
     image_alt: ''
     primary_label: Book Training
     primary_href: /book-training/
