@@ -14,7 +14,7 @@ service:
   secondary_label: Explore Training
   secondary_href: /training/
   section_title: What the work can include
-  section_copy: Each session focuses on the training format and development area you select. Exact scheduling, duration, and eligibility will be confirmed through booking.
+  section_copy: Choose a time in the online scheduler. For questions about session length or age requirements, call Coach Carrington at 810-869-8554.
   topics:
     - title: Competitive environment
       copy: Work in a group setting where pace, repetition, and shared effort support the session.
@@ -23,7 +23,7 @@ service:
     - title: Skill repetition
       copy: Use repeated movement and football-skill work to reinforce disciplined habits.
     - title: Transparent price
-      copy: Group training is confirmed at $30 per session. Group size and schedule are confirmed during booking.
+      copy: Group sessions cost $30. Check available dates and times online.
   related_href: /training/one-on-one/
   related_label: Compare 1-on-1 Training
 cta:

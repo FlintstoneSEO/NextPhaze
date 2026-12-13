@@ -75,12 +75,9 @@ content_blocks:
           agility, and football skill development can be part of the selected
           focus.
       - question: Where does training happen?
-        answer: Training serves the Nashville area. The exact venue is confirmed through
-          the booking process because a permanent public facility has not been
-          verified.
+        answer: Training takes place in the Nashville area. We’ll confirm the exact location when you book.
       - question: What ages can book?
-        answer: Age eligibility has not yet been published. Confirm athlete eligibility
-          during online booking.
+        answer: Call Coach Carrington at 810-869-8554 before booking to find the right session for your athlete’s age and experience.
       - question: How do I schedule?
         answer: Select Book Training to view availability and book online.
   - _type: booking_cta

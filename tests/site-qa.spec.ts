@@ -41,8 +41,16 @@ test('mobile navigation opens, exposes links, and closes', async ({ page }) => {
   await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Book Training' }).first()).toBeVisible();
-  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  await expect(menuButton).toBeFocused();
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+  for (const anchor of ['pricing', 'service-area']) {
+    await menuButton.click();
+    await page.locator('nav a[href="/#' + anchor + '"]').click();
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(page).toHaveURL(new RegExp('#' + anchor + '$'));
+  }
 });
 
 test('booking links open the connected Square scheduler', async ({ page }) => {
@@ -52,9 +60,9 @@ test('booking links open the connected Square scheduler', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Book Training' }).first()).toHaveAttribute('target', '_blank');
 
   await page.goto('/book-training/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Choose Your Training Format' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Train in Nashville' })).toBeVisible();
   await expect(page.getByText('Online booking is available')).toBeVisible();
-  await expect(page.getByRole('link', { name: /View Availability & Book/ })).toHaveCount(2);
+  await expect(page.getByRole('link', { name: /View Availability & Book/ })).toHaveCount(1);
   await expect(page.getByRole('link', { name: /View Availability & Book/ }).first()).toHaveAttribute('href', 'https://squareup.com/appointments/book/L37PZ2ZJNK5ET');
   await expect(page.getByRole('link', { name: 'Contact Coach Carrington' })).toHaveAttribute('href', 'mailto:carrington.j.Thompson15@gmail.com');
   await expect(page.getByText(/Square/i)).toHaveCount(0);

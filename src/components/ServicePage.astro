@@ -1,4 +1,5 @@
 ---
+import { responsiveImage } from '@/utils/images';
 import { ArrowRight, Check, MoveRight } from '@lucide/astro';
 import { bookingHref, isExternalBookingHref } from '@/utils/booking';
 const {
@@ -20,7 +21,7 @@ const primaryCtaHref = bookingHref(primary_href);
         </div>
       </div>
       <figure class="service-hero-media">
-        <img src={image} alt={image_alt} width="1536" height="1024" loading="eager" fetchpriority="high" data-editable="image" data-prop-src="image" data-prop-alt="image_alt" />
+        <img {...responsiveImage(image)} alt={image_alt} width="1536" height="1024" loading="eager" fetchpriority="high" data-editable="image" data-prop-src="image" data-prop-alt="image_alt" />
         {price && <figcaption><span data-editable="text" data-prop="price">{price}</span> <editable-text data-prop="price_suffix">{price_suffix}</editable-text></figcaption>}
       </figure>
     </div>

@@ -8,7 +8,7 @@ const headerCtaHref = bookingHref(header_cta.href);
 <header class="site-header" data-header>
   <div class="shell nav-shell">
     <a class="brand" href="/" aria-label="NextPhaze home">
-      <img src="/images/nextphaze-logo-transparent.png" width="512" height="512" alt="NextPhaze Athletic Training" fetchpriority="high" decoding="sync" />
+      <img src="/optimized/logo.webp" width="320" height="320" alt="NextPhaze Athletic Training" fetchpriority="high" decoding="sync" />
     </a>
 
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button>
@@ -30,10 +30,21 @@ const headerCtaHref = bookingHref(header_cta.href);
   const button = document.querySelector<HTMLElement>('[data-menu-button]');
   const header = document.querySelector<HTMLElement>('[data-header]');
 
-  button?.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-    header?.toggleAttribute('data-menu-open', !open);
-    button.querySelector('.sr-only')!.textContent = open ? 'Open navigation' : 'Close navigation';
+  function setMenu(open: boolean) {
+    if (!button) return;
+    button.setAttribute('aria-expanded', String(open));
+    header?.toggleAttribute('data-menu-open', open);
+    button.querySelector('.sr-only')!.textContent = open ? 'Close navigation' : 'Open navigation';
+  }
+
+  button?.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+  header?.querySelector('[data-menu]')?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      button.focus();
+    }
   });
 </script>

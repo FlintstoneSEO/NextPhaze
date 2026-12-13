@@ -14,7 +14,7 @@ service:
   secondary_label: Explore Training
   secondary_href: /training/
   section_title: What the work can include
-  section_copy: Each session focuses on the training format and development area you select. Exact scheduling, duration, and eligibility will be confirmed through booking.
+  section_copy: Choose a time in the online scheduler. For questions about session length or age requirements, call Coach Carrington at 810-869-8554.
   topics:
     - title: Acceleration
       copy: Work on body position, intent, and early movement mechanics.
