@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-const { footer_copy, footer_navigation, contact_name, contact_email, contact_phone, instagram_url } = Astro.props;
+const { footer_copy, footer_navigation, contact_name, contact_email, contact_phone, instagram_url, facebook_url } = Astro.props;
 ---
 
 <footer class="site-footer">
@@ -18,6 +18,7 @@ const { footer_copy, footer_navigation, contact_name, contact_email, contact_pho
       <a href={`mailto:${contact_email}`} data-editable="text" data-prop="contact_email">{contact_email}</a>
       <a href={`tel:${contact_phone.replace(/[^0-9+]/g, '')}`} data-editable="text" data-prop="contact_phone">{contact_phone}</a>
       <a href={instagram_url} target="_blank" rel="me noopener noreferrer">Follow us on Instagram</a>
+      <a href={facebook_url} target="_blank" rel="me noopener noreferrer">Follow us on Facebook</a>
     </address>
     <div class="footer-legal">
       <p>© {new Date().getFullYear()} NextPhaze Athletic Training</p>
