@@ -40,6 +40,7 @@ export function buildSeoGraph({ baseUrl, canonicalUrl, pageTitle, pageDescriptio
       '@id': businessId,
       name: site.name,
       url: new URL('/', baseUrl).href,
+      sameAs: [site.instagram_url],
       email: site.contact_email,
       telephone: site.contact_phone,
       description: 'Athletic performance, speed and agility, wide receiver, group, and one-on-one training in Nashville, Tennessee.',
