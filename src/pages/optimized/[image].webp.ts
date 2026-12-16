@@ -1,13 +1,16 @@
 import sharp from 'sharp';
+import { imageSets } from '@/utils/images';
 import type { APIRoute } from 'astro';
 
 export function getStaticPaths() {
   return [
+    { params: { image: 'favicon' }, props: { source: 'nextphaze-logo.png', width: 64, quality: 90 } },
+    { params: { image: 'logo-160' }, props: { source: 'nextphaze-logo-transparent.png', width: 160, quality: 90 } },
     { params: { image: 'logo' }, props: { source: 'nextphaze-logo-transparent.png', width: 320, quality: 90 } },
-    ...[720, 1440].map(width => ({
-      params: { image: 'lane-' + width },
-      props: { source: 'training-lane.webp', width, quality: 76 }
-    }))
+    ...imageSets.flatMap(({ name, source, widths, quality }) => widths.map(width => ({
+      params: { image: name + '-' + width },
+      props: { source, width, quality }
+    })))
   ];
 }
 

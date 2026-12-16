@@ -14,6 +14,7 @@ editable-component,
   --muted: #5d584f;
   --line: rgb(23 22 19 / 18%);
   --gold: #7a5a19;
+  --gold-on-dark: #f1ce80;
   --gold-strong: #a47a24;
   --gold-button: #b58b32;
   --button-text: #12110f;
@@ -203,8 +204,14 @@ h3 {
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
   transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.button svg {
+  flex: none;
 }
 
 .button:hover {
@@ -234,7 +241,7 @@ h3 {
 }
 
 .button-small {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0.62rem 0.9rem;
   font-size: 0.88rem;
 }
@@ -290,14 +297,18 @@ h3 {
   gap: clamp(1rem, 2.2vw, 2rem);
 }
 
-.site-nav > a:not(.button) {
+.site-nav .contents > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.9rem;
   font-weight: 750;
   text-decoration: none;
 }
 
-.site-nav > a:not(.button):hover {
-  color: var(--gold);
+.site-nav .contents > a:hover,
+.home-hero-copy .eyebrow {
+  color: var(--gold-on-dark);
 }
 
 .menu-button {
@@ -612,7 +623,7 @@ h3 {
 }
 
 .focus-number {
-  color: var(--gold);
+  color: var(--gold-on-dark);
   font-family: var(--mono);
   font-size: 0.8rem;
 }
@@ -857,9 +868,15 @@ h3 {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 }
 
+.service-hero .page-hero-copy,
+.coach-hero .page-hero-copy {
+  container-type: inline-size;
+}
+
 .service-hero .page-hero-copy h1 {
   max-width: 12ch;
-  font-size: clamp(3.5rem, 5vw, 5rem);
+  font-size: clamp(1.875rem, 11cqi, 5rem);
+  overflow-wrap: anywhere;
 }
 
 .page-hero-grid > *,
@@ -1111,7 +1128,7 @@ h3 {
   grid-template-columns: auto 1fr;
 }
 
-.topic-item:nth-child(3) {
+.topic-item:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 
@@ -1131,8 +1148,8 @@ h3 {
 
 .coach-hero h1 {
   max-width: none;
-  font-size: clamp(3.8rem, 5vw, 4.5rem);
-  overflow-wrap: normal;
+  font-size: clamp(1.875rem, 10.5cqi, 4.5rem);
+  overflow-wrap: anywhere;
 }
 
 .coach-portrait {
@@ -1832,7 +1849,7 @@ h3 {
     gap: 1rem;
   }
 
-  .site-nav > a:not(.button) {
+  .site-nav .contents > a {
     font-size: 0.82rem;
   }
 
@@ -1855,7 +1872,8 @@ h3 {
   .source-grid,
   .expectation-grid {
     gap: 3.5rem;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
   }
 
   .process-title-block,
@@ -1893,6 +1911,20 @@ h3 {
 }
 
 @media (max-width: 800px) {
+  body {
+    overflow-wrap: anywhere;
+  }
+
+  .format-price,
+  .booking-option-top {
+    flex-wrap: wrap;
+  }
+
+  .text-link,
+  .related-link {
+    max-width: 100%;
+  }
+
   :root {
     --shell: calc(100% - 32px);
     --section-space: 4.5rem;
@@ -1962,6 +1994,9 @@ h3 {
   .site-nav {
     position: absolute;
     inset: 72px 0 auto;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    gap: 0.25rem;
     display: none;
     align-items: stretch;
     padding: 1.2rem 16px 1.5rem;
@@ -1969,9 +2004,9 @@ h3 {
     background: #12110f;
   }
 
-  .site-nav > a:not(.button) {
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--line);
+  .site-nav .contents > a {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 16%);
     font-size: 1rem;
   }
 
@@ -2139,10 +2174,6 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .topic-item:nth-child(3) {
-    grid-column: auto;
-  }
-
   .coach-portrait {
     min-height: 430px;
   }
@@ -2193,11 +2224,6 @@ h3 {
     font-size: clamp(2.15rem, 10.5vw, 3.4rem);
   }
 
-  .coach-hero h1 {
-    font-size: clamp(2.6rem, 10.5vw, 3.8rem);
-    overflow-wrap: anywhere;
-  }
-
   .hero-actions {
     align-items: stretch;
     flex-direction: column;
@@ -2225,7 +2251,7 @@ h3 {
 
   .process-steps article,
   .expectation-grid article {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .process-steps article svg,
@@ -2280,6 +2306,17 @@ h3 {
 
 .booking-action {
   margin-top: 1.5rem;
+  container-type: inline-size;
+}
+
+@container (max-width: 11em) {
+  .booking-action .button {
+    letter-spacing: normal;
+  }
+
+  .booking-action .button svg {
+    display: none;
+  }
 }
 
 @media (max-width: 800px) {
@@ -2313,5 +2350,7 @@ h3 {
 
   .booking-action .button {
     width: 100%;
+    padding-inline: 12px;
+    line-height: 1.2;
   }
 }

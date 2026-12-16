@@ -40,6 +40,8 @@ test('mobile navigation opens, exposes links, and closes', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
+  const heights = await page.locator('.site-nav a').evaluateAll(links => links.map(link => link.getBoundingClientRect().height));
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
   await expect(page.getByRole('link', { name: 'Book Training' }).first()).toBeVisible();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Escape');
@@ -50,6 +52,44 @@ test('mobile navigation opens, exposes links, and closes', async ({ page }) => {
     await page.locator('nav a[href="/#' + anchor + '"]').click();
     await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
     await expect(page).toHaveURL(new RegExp('#' + anchor + '$'));
+  }
+});
+
+test('booking action and instructions fit with enlarged text', async ({ page }) => {
+  await page.goto('/book-training/');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const action = page.locator('.booking-action a');
+    await expect(action).toBeVisible();
+    expect(await action.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test('service and coach headlines keep words intact and service topics fill both columns', async ({ page }) => {
+  for (const route of routes.filter(path => path.startsWith('/training/') && path !== '/training/').concat('/coach-carrington/')) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 390, 801, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const split = await page.locator('h1').evaluate(heading => {
+        const text = heading.firstChild!;
+        const range = document.createRange();
+        return Array.from((text.textContent ?? '').matchAll(/[a-z]+/gi)).filter(match => {
+          range.setStart(text, match.index);
+          range.setEnd(text, match.index + match[0].length);
+          return range.getClientRects().length > 1;
+        }).map(match => match[0]);
+      });
+      expect(split, route + ' at ' + width).toEqual([]);
+      if (width >= 1024 && route.startsWith('/training/')) {
+        const rows = await page.locator('.topic-item').evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+        expect(rows).toHaveLength(4);
+        expect(rows[0]).toBe(rows[1]);
+        expect(rows[2]).toBe(rows[3]);
+      }
+    }
   }
 });
 
